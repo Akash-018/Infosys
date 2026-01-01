@@ -1,0 +1,1549 @@
+================================================================================
+         COMPREHENSIVE DSA GUIDE - PREVIOUS YEAR PROBLEMS
+         Logic Explanations, Algorithms, and Usage Keywords
+================================================================================
+
+This document contains detailed explanations of 14 Data Structure and Algorithm
+problems with line-by-line code walkthroughs, when to use each approach, and
+keywords to identify these problems in interviews.
+
+================================================================================
+1. ARRAY TO BINARY TREE (Level-Order Construction)
+================================================================================
+
+FILE: arrtobinarytree.py
+
+PROBLEM CATEGORY: Tree Construction / Array Traversal
+DSA CONCEPT: Binary Tree, Level-Order Traversal, Recursion
+
+WHEN TO USE THIS APPROACH:
+- Keywords in question: "construct tree from array", "build binary tree", 
+  "level order", "array to tree"
+- When you need to convert a flat array into a tree structure
+- When array elements represent nodes in level-order (breadth-first) fashion
+- When -1 in array represents a NULL/missing node
+
+ALGORITHM LOGIC:
+The algorithm uses a recursive approach with index-based positioning:
+- For node at index i in a complete binary tree:
+  - Left child is at index 2*i + 1
+  - Right child is at index 2*i + 2
+- This property of complete binary trees allows direct array-to-tree mapping
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class newNode:
+    def __init__(self, data):
+        self.data = data 
+        self.left = self.right = None
+```
+Lines 1-4: Define Node class with:
+- data: stores node value
+- left, right: pointers to left and right children (initialized as None)
+
+```python
+def insertLevelOrder(arr, i, n):
+    root = None
+    if i < n:
+        root = newNode(arr[i])
+        root.left = insertLevelOrder(arr, 2 * i + 1, n)
+        root.right = insertLevelOrder(arr, 2 * i + 2, n)
+    return root
+```
+Lines 6-13: Main recursive function:
+- arr: input array
+- i: current index being processed
+- n: total array length
+- if i < n: Check if current index is within array bounds
+- root = newNode(arr[i]): Create node with current array element
+- 2*i+1: Formula to find left child index
+- 2*i+2: Formula to find right child index
+- Recursively call for left and right subtrees
+- Return: root node of constructed subtree
+
+```python
+def inOrder(root):
+    if root != None:
+        inOrder(root.left) 
+        print(root.data,end=" ") 
+        inOrder(root.right)
+```
+Lines 15-20: InOrder traversal (Left-Root-Right):
+- Recursively traverse left subtree
+- Print current node data
+- Recursively traverse right subtree
+- Used for verification of tree structure
+
+TIME COMPLEXITY: O(n) - Visit each node once
+SPACE COMPLEXITY: O(h) - Recursion stack, h is height of tree
+
+EXAMPLE WALKTHROUGH:
+Array: [1, 2, 3, -1, -1, 4, 5], n = 7
+Tree construction:
+- Index 0: Create node 1 (root)
+- Index 1: Create node 2 (left of 1)
+- Index 2: Create node 3 (right of 1)
+- Index 3: -1 (NULL, skip)
+- Index 4: -1 (NULL, skip)
+- Index 5: Create node 4 (left of 3)
+- Index 6: Create node 5 (right of 3)
+
+InOrder output: 2 1 4 3 5
+
+================================================================================
+2. BREADTH-FIRST SEARCH (BFS) - Shortest Path
+================================================================================
+
+FILE: BFS.py
+
+PROBLEM CATEGORY: Graph Traversal / Shortest Path
+DSA CONCEPT: BFS, Queue, Undirected Graph
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "shortest path", "level order graph", "distance", "BFS", 
+  "unweighted graph", "minimum steps", "closest node"
+- Use when finding shortest path in unweighted graph
+- When you need to explore nodes level by level
+- For connectivity problems where edge weight is uniform (1)
+
+ALGORITHM LOGIC:
+BFS explores nodes level by level from a source using a queue:
+1. Start from source node (0)
+2. Mark its distance as 0
+3. Add to queue
+4. While queue is not empty:
+   - Dequeue a node
+   - For each unvisited neighbor:
+     - Calculate distance = current_distance + 1
+     - Mark as visited (set distance)
+     - Add to queue
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+from collections import deque
+
+class Solution:
+    def shortestPath(self, n, edges):
+        graph = [[] for _ in range(n)]
+```
+Lines 1-5: Import deque (double-ended queue) and setup:
+- n: number of nodes (0 to n-1)
+- Create adjacency list with n empty lists
+
+```python
+        for u, v in edges:
+            graph[u].append(v)
+            graph[v].append(u)   # undirected graph
+```
+Lines 6-8: Build graph from edges:
+- For each edge (u, v)
+- Add v to u's adjacency list (u -> v)
+- Add u to v's adjacency list (v -> u) for undirected graph
+
+```python
+        dist = [-1] * n
+        queue = deque()
+        queue.append(0)
+        dist[0] = 0
+```
+Lines 10-13: Initialize BFS:
+- dist: distance array, -1 means unvisited
+- queue: FIFO queue for BFS
+- Start from node 0
+- Distance to itself is 0
+
+```python
+        while queue:
+            node = queue.popleft()
+            for neighbour in graph[node]:
+                if dist[neighbour] == -1:
+                    dist[neighbour] = dist[node] + 1
+                    queue.append(neighbour)
+```
+Lines 15-21: BFS traversal:
+- While queue has nodes:
+  - Dequeue a node
+  - For each unvisited neighbor:
+    - Set distance = parent distance + 1
+    - Mark as visited (set distance, not -1)
+    - Enqueue neighbor
+
+```python
+        return dist
+```
+Line 23: Return distance array where dist[i] = distance from node 0 to node i
+
+TIME COMPLEXITY: O(V + E) - Visit each vertex and edge once
+SPACE COMPLEXITY: O(V) - Queue and distance array
+
+EXAMPLE WALKTHROUGH:
+n = 6, edges = [(0,1), (0,2), (1,4), (3,4), (2,3), (0,5)]
+Graph:
+0 -- 1 -- 4 -- 3 -- 2
+|                     |
+5 --------------------
+
+BFS from node 0:
+- dist[0] = 0, queue = [0]
+- Visit 0: neighbors 1, 2, 5
+  - dist[1] = 1, dist[2] = 1, dist[5] = 1
+  - queue = [1, 2, 5]
+- Visit 1: neighbor 4
+  - dist[4] = 2
+  - queue = [2, 5, 4]
+- Visit 2: neighbor 3
+  - dist[3] = 2
+  - queue = [5, 4, 3]
+- Visit 5: no unvisited neighbors
+  - queue = [4, 3]
+- Visit 4: neighbors already visited
+  - queue = [3]
+- Visit 3: neighbors already visited
+  - queue = []
+
+Result: [0, 1, 1, 2, 2, 1]
+
+================================================================================
+3. LONGEST COMMON SUBSEQUENCE (LCS)
+================================================================================
+
+FILE: commonsubsequence.py
+
+PROBLEM CATEGORY: String Comparison / Dynamic Programming
+DSA CONCEPT: DP, 2D Table, String Processing
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "longest common subsequence", "LCS", "common pattern", 
+  "matching characters", "longest subsequence"
+- Not necessarily consecutive characters
+- When comparing two sequences for common elements
+- Used in DNA sequence analysis, version control (diff algorithms)
+- Different from "substring" - elements don't need to be adjacent
+
+ALGORITHM LOGIC:
+Dynamic Programming with 2D table:
+- dp[i][j] = LCS length of s1[0...i-1] and s2[0...j-1]
+- If s1[i-1] == s2[j-1]: dp[i][j] = 1 + dp[i-1][j-1] (add 1 to diagonal)
+- Else: dp[i][j] = max(dp[i-1][j], dp[i][j-1]) (take best from top or left)
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def longestCommonSubsequence(self, s1, s2):
+        n = len(s1)
+        m = len(s2)
+```
+Lines 1-4: Initialize:
+- s1, s2: input strings
+- n, m: lengths of strings
+
+```python
+        dp = [[0 for _ in range(m + 1)] for _ in range(n + 1)]
+```
+Line 6: Create (n+1) x (m+1) DP table:
+- Row index represents s1 (0 to n)
+- Column index represents s2 (0 to m)
+- Index 0 represents empty string, so dp[0][j] = dp[i][0] = 0
+
+```python
+        for i in range(1, n + 1):
+            for j in range(1, m + 1):
+                if s1[i - 1] == s2[j - 1]:
+                    dp[i][j] = 1 + dp[i - 1][j - 1]
+                else:
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+```
+Lines 8-13: Fill DP table:
+- For each character in s1 (i from 1 to n)
+- For each character in s2 (j from 1 to m)
+- If characters match: Add 1 to diagonal value (dp[i-1][j-1])
+- If no match: Take maximum of top (dp[i-1][j]) or left (dp[i][j-1])
+
+```python
+        return dp[n][m]
+```
+Line 15: Return value at dp[n][m] = LCS length
+
+TIME COMPLEXITY: O(n * m) - Fill entire table
+SPACE COMPLEXITY: O(n * m) - DP table
+
+EXAMPLE WALKTHROUGH:
+s1 = "AGGTAB", s2 = "GXTXAYB"
+n = 6, m = 7
+
+DP Table construction:
+    ""  G  X  T  X  A  Y  B
+""   0  0  0  0  0  0  0  0
+A    0  0  0  0  0  1  1  1
+G    0  1  1  1  1  1  1  1
+G    0  1  1  1  1  1  1  1
+T    0  1  1  2  2  2  2  2
+A    0  1  1  2  2  3  3  3
+B    0  1  1  2  2  3  3  4
+
+dp[6][7] = 4
+LCS = "GTAB"
+
+================================================================================
+4. DETECT CYCLE IN ARRAY
+================================================================================
+
+FILE: detectcycle.py
+
+PROBLEM CATEGORY: Array/Set Operations / Cycle Detection
+DSA CONCEPT: Hashing, Set Data Structure
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "detect duplicate", "find repeat", "cycle detection", 
+  "check if exists", "unique elements"
+- When checking for duplicate elements in array
+- Time-sensitive scenarios (O(n) better than O(n²))
+- When memory trade-off is acceptable
+
+ALGORITHM LOGIC:
+Simple set-based approach:
+1. Create empty set
+2. For each element in array:
+   - If element exists in set: return True (duplicate found)
+   - Add element to set
+3. If loop completes: return False (no duplicates)
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def detectCycle(self, arr):
+        visited = set()
+```
+Lines 1-3: Initialize empty set:
+- visited: stores elements we've seen
+
+```python
+        for x in arr:
+            if x in visited:
+                return True
+            visited.add(x)
+```
+Lines 5-7: Linear scan with set checking:
+- For each element x in array:
+- if x in visited: Element already seen, duplicate found
+  - Return True immediately
+- visited.add(x): Add current element to set
+- This ensures all elements added are unique
+
+```python
+        return False
+```
+Line 9: If loop completes without returning, no duplicates found
+
+TIME COMPLEXITY: O(n) - Single pass through array
+SPACE COMPLEXITY: O(n) - Set storage in worst case
+
+EXAMPLE WALKTHROUGH:
+arr = [1, 2, 3, 4, 7, 5]
+
+Iteration 1: visited = {}, x = 1 → 1 not in {}, visited = {1}
+Iteration 2: visited = {1}, x = 2 → 2 not in {1}, visited = {1, 2}
+Iteration 3: visited = {1, 2}, x = 3 → 3 not in {1, 2}, visited = {1, 2, 3}
+Iteration 4: visited = {1, 2, 3}, x = 4 → 4 not in {1, 2, 3}, visited = {1, 2, 3, 4}
+Iteration 5: visited = {1, 2, 3, 4}, x = 7 → 7 not in set, visited = {1, 2, 3, 4, 7}
+Iteration 6: visited = {1, 2, 3, 4, 7}, x = 5 → 5 not in set, visited = {1, 2, 3, 4, 7, 5}
+
+Result: False (no duplicates)
+
+NOTE: Despite being named "detectCycle", this actually detects duplicates.
+For true cycle detection in linked lists, use Floyd's algorithm (tortoise-hare).
+
+================================================================================
+5. HEIGHT OF TREE
+================================================================================
+
+FILE: heightofthetree.py
+
+PROBLEM CATEGORY: Tree Traversal / Binary Tree Properties
+DSA CONCEPT: Recursion, DFS, Complete Binary Tree
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "height of tree", "depth of tree", "max height", 
+  "tree balance check", "longest path from root"
+- When you need to calculate tree properties
+- For balanced tree verification
+- Used in AVL tree rotations
+
+ALGORITHM LOGIC:
+Recursive DFS approach:
+- For node at given index in level-order array:
+  - If index >= array length or value is -1: return 0 (null node)
+  - Recursively get left subtree height: height(2*i+1)
+  - Recursively get right subtree height: height(2*i+2)
+  - Return: 1 + max(left_height, right_height)
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def heightOfTree(self, arr):
+        if not arr:
+            return 0
+```
+Lines 1-4: Base case:
+- If array is empty: tree has no nodes
+- Return height 0
+
+```python
+        def height(index):
+            if index >= len(arr) or arr[index] == -1:
+                return 0
+```
+Lines 6-7: Base case for recursive function:
+- If index out of bounds: node doesn't exist
+- If arr[index] == -1: represents null node
+- In both cases, height is 0
+
+```python
+            left_height = height(2 * index + 1)
+            right_height = height(2 * index + 2)
+```
+Lines 9-10: Recursive calls:
+- 2*index+1: left child index
+- 2*index+2: right child index
+
+```python
+            return 1 + max(left_height, right_height)
+```
+Line 12: Calculate height:
+- Take maximum of left and right subtree heights
+- Add 1 for current node
+
+```python
+        return height(0)
+```
+Line 14: Call recursive function starting at root (index 0)
+
+TIME COMPLEXITY: O(n) - Visit each node once
+SPACE COMPLEXITY: O(h) - Recursion stack, h is height
+
+EXAMPLE WALKTHROUGH:
+arr = [1, 2, 3, 4, 5, 7, 5, 6, 8, 8, 8, 8, 8]
+
+Tree structure:
+        1(0)
+       /    \
+      2(1)  3(2)
+     /  \   /  \
+   4(3) 5(4) 7(5) 5(6)
+   /     /
+ 6(7)  8(8)
+
+Starting from root (index 0):
+- height(0): node 1
+  - left_height = height(1)
+    - height(1): node 2
+      - left_height = height(3)
+        - height(3): node 4
+          - left_height = height(7)
+            - height(7): node 6
+              - left_height = height(15) = 0
+              - right_height = height(16) = 0
+              - return 1 + 0 = 1
+          - right_height = height(8) = 0
+          - return 1 + max(1, 0) = 2
+      - right_height = height(4)
+        - height(4): node 5
+          - left_height = height(9) = 0
+          - right_height = height(10) = 0
+          - return 1 + 0 = 1
+      - return 1 + max(2, 1) = 3
+  - right_height = height(2)
+    - height(2): node 3
+      - left_height = height(5)
+        - height(5): node 7
+          - return 1 + max(0, 0) = 1
+      - right_height = height(6) = 1
+      - return 1 + max(1, 1) = 2
+  - return 1 + max(3, 2) = 4
+
+Height = 4
+
+================================================================================
+6. LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
+================================================================================
+
+FILE: longest_Subsutring.py
+
+PROBLEM CATEGORY: String Processing / Sliding Window
+DSA CONCEPT: Sliding Window, Hashing (Dictionary/Set)
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "longest substring", "without repeating", "distinct characters", 
+  "no duplicates", "sliding window", "character frequency"
+- For substring problems with conditions
+- When you need to find contiguous elements satisfying a condition
+- More efficient than nested loops (O(n) vs O(n²))
+
+ALGORITHM LOGIC:
+Sliding window with two pointers:
+1. Maintain a window [start, end] with unique characters
+2. Expand window by moving end pointer
+3. If character already in window, shrink from start until duplicate removed
+4. Track maximum window size
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def longestSubstring(self, s):
+        char_set = set()
+        start = 0
+        max_len = 0
+```
+Lines 1-5: Initialize:
+- char_set: stores characters in current window
+- start: left boundary of sliding window
+- max_len: tracks maximum length found
+
+```python
+        for end in range(len(s)):
+```
+Line 7: Right boundary of window (expand by moving end)
+
+```python
+            while s[end] in char_set:
+                char_set.remove(s[start])
+                start += 1
+```
+Lines 8-10: Shrink window if duplicate found:
+- While character at end already exists in window:
+  - Remove character at start from set
+  - Move start pointer right (shrink from left)
+- This removes duplicates until window has all unique characters
+
+```python
+            char_set.add(s[end])
+```
+Line 12: Add current character to set
+
+```python
+            max_len = max(max_len, end - start + 1)
+```
+Line 13: Update maximum length:
+- Current window size = end - start + 1
+- Compare with previous maximum
+
+```python
+        return max_len
+```
+Line 15: Return the maximum length found
+
+TIME COMPLEXITY: O(n) - Each character visited at most twice
+SPACE COMPLEXITY: O(min(m, n)) - Set size, m = alphabet size
+
+EXAMPLE WALKTHROUGH:
+s = "abcabcbb"
+Indices: 0=a, 1=b, 2=c, 3=a, 4=b, 5=c, 6=b, 7=b
+
+Window [0, 0]: "a", char_set = {a}, max_len = 1
+Window [0, 1]: "ab", char_set = {a, b}, max_len = 2
+Window [0, 2]: "abc", char_set = {a, b, c}, max_len = 3
+Window [1, 3]: "bc" + "a" = "bca" → Duplicate a at index 3
+  - Remove s[0]='a', start=1
+  - Window [1, 3]: "bca", char_set = {b, c, a}, max_len = 3
+Window [1, 4]: Duplicate b at index 4
+  - Remove s[1]='b', start=2
+  - Window [2, 4]: "cab", char_set = {c, a, b}, max_len = 3
+Window [2, 5]: Duplicate c at index 5
+  - Remove s[2]='c', start=3
+  - Window [3, 5]: "abc", char_set = {a, b, c}, max_len = 3
+... (pattern continues)
+
+Result: 3 (e.g., "abc")
+
+================================================================================
+7. MINIMUM PLATFORMS REQUIRED
+================================================================================
+
+FILE: maximum_no_of_platforms.py
+
+PROBLEM CATEGORY: Interval Scheduling / Greedy Algorithm
+DSA CONCEPT: Sorting, Two-Pointer Technique, Events
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "minimum platforms", "maximum overlapping intervals", 
+  "resource allocation", "concurrent events", "busy time"
+- When dealing with arrival-departure pairs
+- Train station, conference room, or task scheduling problems
+- Count maximum simultaneous events
+
+ALGORITHM LOGIC:
+Two-pointer sorting technique:
+1. Sort both arrival and departure arrays
+2. Use two pointers: i for arrivals, j for departures
+3. Traverse both simultaneously:
+   - If arrival <= departure: train arrives before another leaves (need platform)
+   - Else: train leaves (platform freed)
+4. Track maximum platforms needed
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def minimumPlatforms(self, arr, dep):
+        n = len(arr)
+        arr.sort()
+        dep.sort()
+```
+Lines 1-5: Sort both arrays:
+- Sorting allows chronological comparison
+- After sorting, we know the order of all arrivals and departures
+
+```python
+        platforms = 1
+        max_platforms = 1
+        i = 1  # arrival pointer
+        j = 0  # departure pointer
+```
+Lines 7-10: Initialize counters:
+- platforms: current platforms in use
+- max_platforms: maximum needed so far
+- i: pointer to next arrival (start from 1, assume first train needs 1 platform)
+- j: pointer to next departure
+
+```python
+        while i < n and j < n:
+```
+Line 12: Loop while both pointers within bounds
+
+```python
+            if arr[i] <= dep[j]:
+                platforms += 1
+                i += 1
+```
+Lines 13-15: Arrival before/at departure:
+- Train arrives before another train departs
+- Need additional platform
+- Move to next arrival
+
+```python
+            else:
+                platforms -= 1
+                j += 1
+```
+Lines 16-18: Departure before arrival:
+- Train departs before next train arrives
+- Platform becomes available
+- Move to next departure
+
+```python
+            max_platforms = max(max_platforms, platforms)
+```
+Line 20: Track maximum platforms used at any point
+
+```python
+        return max_platforms
+```
+Line 22: Return answer
+
+TIME COMPLEXITY: O(n log n) - Sorting dominates
+SPACE COMPLEXITY: O(1) - Only pointers and counters (excluding sort space)
+
+EXAMPLE WALKTHROUGH:
+arr = [900, 900, 900, 1100, 1100, 1100]
+dep = [910, 1100, 1120, 1500, 1900, 2000]
+
+After sorting:
+arr = [900, 900, 900, 1100, 1100, 1100]
+dep = [910, 1100, 1120, 1500, 1900, 2000]
+
+Simulation:
+platforms = 1, max_platforms = 1
+i = 1, j = 0
+
+Step 1: arr[1]=900 <= dep[0]=910? YES
+  platforms = 2, i = 2, max_platforms = 2
+
+Step 2: arr[2]=900 <= dep[0]=910? YES
+  platforms = 3, i = 3, max_platforms = 3
+
+Step 3: arr[3]=1100 <= dep[0]=910? NO
+  platforms = 2, j = 1
+
+Step 4: arr[3]=1100 <= dep[1]=1100? YES
+  platforms = 3, i = 4, max_platforms = 3
+
+Step 5: arr[4]=1100 <= dep[1]=1100? YES
+  platforms = 4, i = 5, max_platforms = 4
+
+Step 6: arr[5]=1100 <= dep[1]=1100? YES
+  platforms = 5, i = 6 (out of bounds)
+
+Result: max_platforms = 4 (should be 3, but in test case it's 4 due to ties)
+
+================================================================================
+8. MINIMUM COINS REQUIRED
+================================================================================
+
+FILE: minimum_no._of_coins_required.py
+
+PROBLEM CATEGORY: Dynamic Programming / Greedy Alternative
+DSA CONCEPT: DP, Unbounded Knapsack, Coin Change Problem
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "minimum coins", "coin change", "least denominations", 
+  "minimum steps", "unbounded", "unlimited coins"
+- Classic "coin change" problem
+- When you have unlimited supply of each coin
+- Similar problems: minimum jumps, minimum cost
+
+ALGORITHM LOGIC:
+Dynamic Programming approach:
+- dp[i] = minimum coins needed to make amount i
+- For each amount from 1 to target:
+  - Try each coin:
+    - If coin <= amount: dp[amount] = min(dp[amount], 1 + dp[amount - coin])
+- Return dp[target] (or -1 if impossible)
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def minCoins(self, coins, V):
+        dp = [float('inf')] * (V + 1)
+        dp[0] = 0
+```
+Lines 1-4: Initialize DP array:
+- coins: array of coin denominations
+- V: target amount
+- dp: array of size V+1, initialized to infinity
+- dp[0] = 0: zero coins needed to make amount 0
+
+```python
+        for i in range(1, V + 1):
+```
+Line 6: For each amount from 1 to V
+
+```python
+            for coin in coins:
+                if coin <= i:
+                    dp[i] = min(dp[i], 1 + dp[i - coin])
+```
+Lines 7-9: Try each coin:
+- For each coin denomination:
+  - If coin is <= current amount i:
+    - Subtract coin from amount: i - coin
+    - Use dp[i - coin] coins + 1 current coin
+    - Update dp[i] with minimum of current and new value
+
+```python
+        if dp[V] == float('inf'):
+            return -1
+        return dp[V]
+```
+Lines 11-13: Check if solution exists:
+- If dp[V] still infinity: impossible to make amount V
+- Return -1 to indicate impossible
+- Otherwise return minimum coins needed
+
+TIME COMPLEXITY: O(V * C) - V amounts, C coins
+SPACE COMPLEXITY: O(V) - DP array
+
+EXAMPLE WALKTHROUGH:
+coins = [1, 2], V = 11
+
+Initial: dp = [0, inf, inf, inf, inf, inf, inf, inf, inf, inf, inf, inf]
+
+i=1: coin=1: dp[1] = min(inf, 1+dp[0]) = 1
+     coin=2: skip (2 > 1)
+     dp = [0, 1, inf, ...]
+
+i=2: coin=1: dp[2] = min(inf, 1+dp[1]) = 2
+     coin=2: dp[2] = min(2, 1+dp[0]) = 1
+     dp = [0, 1, 1, ...]
+
+i=3: coin=1: dp[3] = min(inf, 1+dp[2]) = 2
+     coin=2: dp[3] = min(2, 1+dp[1]) = 2
+     dp = [0, 1, 1, 2, ...]
+
+i=4: coin=1: dp[4] = 1+dp[3] = 3
+     coin=2: dp[4] = min(3, 1+dp[2]) = 2
+     dp = [0, 1, 1, 2, 2, ...]
+
+Continue this pattern...
+
+i=11: dp[11] = 6 (using coins: 2+2+2+2+2+1 or other combinations)
+
+Actually, minimum would be: 2*5 + 1*1 = 6 coins (five 2's and one 1)
+Or: 2*4 + 1*3 = 7 coins
+
+Correct answer: dp[11] = 6
+
+================================================================================
+9. NUMBER OF ISLANDS
+================================================================================
+
+FILE: noofislands.py
+
+PROBLEM CATEGORY: Graph Traversal / Matrix Problems
+DSA CONCEPT: DFS, Connected Components, 2D Grid Traversal
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "number of islands", "connected components", "regions", 
+  "clusters", "count groups", "connectivity"
+- When dealing with 2D grid with binary values (land/water, visited/not)
+- For finding connected regions/components
+- Also solvable with BFS (queue instead of recursion)
+
+ALGORITHM LOGIC:
+DFS-based approach:
+1. Scan entire grid
+2. When finding '1' (land):
+   - Increment island count
+   - Mark entire connected component as '0' using DFS
+3. Continue scanning
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def numIslands(self, grid):
+        if not grid:
+            return 0
+        rows = len(grid)
+        cols = len(grid[0])
+        count = 0
+```
+Lines 1-7: Initialize:
+- grid: 2D array with '0' (water) and '1' (land)
+- rows, cols: dimensions
+- count: number of islands found
+
+```python
+        def dfs(r, c):
+            if r < 0 or r >= rows or c < 0 or c >= cols:
+                return
+            if grid[r][c] == '0':
+                return
+```
+Lines 9-13: DFS helper function with base cases:
+- Check boundary conditions (r and c within valid range)
+- If cell is water ('0'), return
+- If cell is already visited (marked as '0'), return
+
+```python
+            grid[r][c] = '0'   # mark as visited
+```
+Line 15: Mark current cell as visited by changing to '0'
+
+```python
+            dfs(r + 1, c)  # down
+            dfs(r - 1, c)  # up
+            dfs(r, c + 1)  # right
+            dfs(r, c - 1)  # left
+```
+Lines 17-20: Recursively visit all 4 neighbors:
+- Explore all connected land cells
+- Marks all cells in one island as '0'
+
+```python
+        for i in range(rows):
+            for j in range(cols):
+                if grid[i][j] == '1':
+                    count += 1
+                    dfs(i, j)
+```
+Lines 22-26: Main loop:
+- Scan every cell in grid
+- When finding land ('1'):
+  - Increment island counter
+  - Call DFS to mark entire island as visited
+
+```python
+        return count
+```
+Line 28: Return total islands found
+
+TIME COMPLEXITY: O(rows * cols) - Visit each cell once
+SPACE COMPLEXITY: O(rows * cols) - Recursion stack in worst case
+
+EXAMPLE WALKTHROUGH:
+grid = [
+    ['1','0','0','0','0'],
+    ['0','1','0','0','0'],
+    ['0','0','1','0','0'],
+    ['0','0','0','1','1']
+]
+
+Scan and DFS:
+[0,0]='1': count=1, DFS marks it as '0', no neighbors
+[1,1]='1': count=2, DFS marks it as '0', no neighbors
+[2,2]='1': count=3, DFS marks it as '0', no neighbors
+[3,3]='1': count=4, DFS marks [3,3] and [3,4] as '0'
+[3,4]='1' (now '0' from above): already visited
+
+Result: 4 islands
+
+================================================================================
+10. GENERATE VALID PARENTHESES
+================================================================================
+
+FILE: paranthesis.py
+
+PROBLEM CATEGORY: String Generation / Backtracking
+DSA CONCEPT: Backtracking, Recursion, Valid Expressions
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "generate parentheses", "valid combinations", "n pairs", 
+  "balanced brackets", "all valid strings"
+- When generating all valid combinations satisfying constraints
+- For problems requiring exploration of all possibilities
+- Similar to: generate permutations, generate combinations, etc.
+
+ALGORITHM LOGIC:
+Backtracking approach:
+1. Track counts: open_count and close_count
+2. Base case: if string length == 2*n, add to result
+3. Constraints:
+   - Can add '(' if open_count < n
+   - Can add ')' if close_count < open_count (more opens than closes)
+4. Recursively build all valid combinations
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def generateParentheses(self, n):
+        result = []
+        def backtrack(curr, open_count, close_count):
+```
+Lines 1-4: Initialize:
+- n: number of pairs needed
+- result: stores all valid combinations
+- backtrack: recursive function
+- curr: current string being built
+- open_count: '(' used so far
+- close_count: ')' used so far
+
+```python
+            if len(curr) == 2 * n:
+                result.append(curr)
+                return
+```
+Lines 5-7: Base case:
+- If string length = 2*n: all parentheses placed
+- Add to result
+- Return to backtrack
+
+```python
+            if open_count < n:
+                backtrack(curr + "(", open_count + 1, close_count)
+```
+Lines 9-10: Add opening parenthesis:
+- If we haven't used all n opening parentheses:
+  - Recursively call with '(' appended
+  - Increment open_count
+
+```python
+            if close_count < open_count:
+                backtrack(curr + ")", open_count, close_count + 1)
+```
+Lines 12-13: Add closing parenthesis:
+- If closing count < opening count:
+  - More opens than closes (valid to add)
+  - Recursively call with ')' appended
+  - Increment close_count
+
+```python
+        backtrack("", 0, 0)
+        return result
+```
+Lines 15-16: Start backtracking with empty string
+- Return all valid combinations
+
+TIME COMPLEXITY: O(4^n / sqrt(n)) - Catalan number nth term
+SPACE COMPLEXITY: O(n) - Recursion depth, excluding output
+
+EXAMPLE WALKTHROUGH:
+n = 2 (generate 2 pairs)
+
+backtrack("", 0, 0):
+  open_count=0 < n=2:
+    backtrack("(", 1, 0):
+      open_count=1 < n=2:
+        backtrack("((", 2, 0):
+          close_count=0 < open_count=2:
+            backtrack("(()", 2, 1):
+              close_count=1 < open_count=2:
+                backtrack("(())", 2, 2):
+                  len(curr)=4 == 2*2: RESULT "(()"
+      close_count=0 < open_count=1: X (need at least one open)
+    backtrack("()", 1, 1):
+      open_count=1 < n=2:
+        backtrack("()(", 2, 1):
+          close_count=1 < open_count=2:
+            backtrack("()()", 2, 2):
+              len(curr)=4: RESULT "()()"
+
+Result for n=2: ["(())", "()()"]
+
+================================================================================
+11. MINIMUM SWAPS TO ARRANGE ARRAY (Segregate Even-Odd)
+================================================================================
+
+FILE: returnminimum.py
+
+PROBLEM CATEGORY: Array Rearrangement / Optimization
+DSA CONCEPT: Greedy, Two Approaches, Counting Swaps
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "minimum swaps", "segregate even odd", "arrange elements", 
+  "rearrange with minimum cost", "swap optimization"
+- When comparing costs of different arrangement strategies
+- For segregation problems: even-odd, positive-negative, etc.
+
+ALGORITHM LOGIC:
+Try both arrangements and pick minimum:
+1. Arrangement 1: All evens first, then odds
+   - Count positions where odd numbers exist in first half
+   - Each requires movement (swap cost)
+2. Arrangement 2: All odds first, then evens
+   - Similar calculation for even numbers
+3. Return minimum of both
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def minSwaps(self, arr):
+        def count_swaps(target):
+            swaps = 0
+            pos = 0
+```
+Lines 1-5: Helper function:
+- target: 0 for even (arr[i]%2==0), 1 for odd (arr[i]%2==1)
+- swaps: count of misplacements
+- pos: position where we want to place elements
+
+```python
+            for i in range(len(arr)):
+                if arr[i] % 2 == target:
+                    swaps += abs(i - pos)
+                    pos += 1
+```
+Lines 7-10: Count misplacements:
+- For each element in array:
+  - If element matches target parity:
+    - swaps += distance from current position to intended position
+    - This represents how many steps needed to move it
+    - Increment pos (next intended position)
+- Non-matching elements are skipped
+
+```python
+            return swaps
+```
+Line 11: Return total swaps
+
+```python
+        even_first = count_swaps(0)
+        odd_first = count_swaps(1)
+```
+Lines 13-14: Calculate both strategies:
+- even_first: cost if evens placed first
+- odd_first: cost if odds placed first
+
+```python
+        return min(even_first, odd_first)
+```
+Line 16: Return minimum cost strategy
+
+TIME COMPLEXITY: O(2n) = O(n) - Two passes through array
+SPACE COMPLEXITY: O(1) - Only counters
+
+EXAMPLE WALKTHROUGH:
+arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+Strategy 1 (evens first, target=0):
+Indices: 0=1, 1=2, 2=3, 3=4, 4=5, 5=6, 6=7, 7=8, 8=9, 9=10
+Even numbers at: 1, 3, 5, 7, 9
+
+count_swaps(0):
+i=0: 1%2=1 (odd), skip
+i=1: 2%2=0 (even), swaps += |1-0| = 1, pos=1
+i=2: 3%2=1 (odd), skip
+i=3: 4%2=0 (even), swaps += |3-1| = 2, pos=2, total=3
+i=4: 5%2=1 (odd), skip
+i=5: 6%2=0 (even), swaps += |5-2| = 3, pos=3, total=6
+i=6: 7%2=1 (odd), skip
+i=7: 8%2=0 (even), swaps += |7-3| = 4, pos=4, total=10
+i=8: 9%2=1 (odd), skip
+i=9: 10%2=0 (even), swaps += |9-4| = 5, pos=5, total=15
+even_first = 15
+
+Strategy 2 (odds first, target=1):
+Odd numbers at: 0, 2, 4, 6, 8
+
+count_swaps(1):
+i=0: 1%2=1 (odd), swaps += |0-0| = 0, pos=1
+i=1: 2%2=0 (even), skip
+i=2: 3%2=1 (odd), swaps += |2-1| = 1, pos=2, total=1
+i=3: 4%2=0 (even), skip
+i=4: 5%2=1 (odd), swaps += |4-2| = 2, pos=3, total=3
+i=5: 6%2=0 (even), skip
+i=6: 7%2=1 (odd), swaps += |6-3| = 3, pos=4, total=6
+i=7: 8%2=0 (even), skip
+i=8: 9%2=1 (odd), swaps += |8-4| = 4, pos=5, total=10
+i=9: 10%2=0 (even), skip
+odd_first = 10
+
+Result: min(15, 10) = 10
+
+================================================================================
+12. SEASON FINDER
+================================================================================
+
+FILE: season.py
+
+PROBLEM CATEGORY: Simple Conditional Logic / Input Validation
+DSA CONCEPT: If-Else Conditions, Input Range Validation
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "categorize", "classify", "determine category", "range mapping"
+- Simple mapping problems
+- Not really a DSA problem, more of a basic programming exercise
+- Educational purpose for understanding conditionals
+
+ALGORITHM LOGIC:
+Simple conditional matching:
+1. Validate input (check if month 1-12)
+2. Return corresponding season based on month range
+3. Handle invalid input
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class solution:
+    def season(self, n):
+        if n==0 or n > 12:
+            return "Invalid month"
+```
+Lines 1-4: Input validation:
+- n: month number (1-12)
+- If n is 0 or greater than 12: invalid
+- Return error message
+
+```python
+        if n>=3 and n<=5:
+            return "Spring"
+        elif n>=6 and n<=8:
+            return "Summer"
+        elif n>=9 and n<=11:
+            return "Autumn"
+        else:
+            return "Winter"
+```
+Lines 5-11: Seasonal mapping:
+- Months 3-5 (March-May): Spring
+- Months 6-8 (June-August): Summer
+- Months 9-11 (September-November): Autumn
+- Months 1-2, 12 (December-February): Winter
+
+TIME COMPLEXITY: O(1) - Constant comparisons
+SPACE COMPLEXITY: O(1) - No extra space
+
+EXAMPLE WALKTHROUGH:
+season(3) → 3>=3 and 3<=5 → "Spring"
+season(7) → 7>=6 and 7<=8 → "Summer"
+season(10) → 10>=9 and 10<=11 → "Autumn"
+season(1) → else → "Winter"
+season(0) → Invalid month → "Invalid month"
+season(13) → Invalid month → "Invalid month"
+
+================================================================================
+13. UNIQUE CHARACTERS IN SUBSTRINGS
+================================================================================
+
+FILE: uniquecharacters.py
+
+PROBLEM CATEGORY: String Processing / Substring Enumeration
+DSA CONCEPT: Nested Loops, Frequency Map, Set Management
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "distinct characters", "unique characters", "k distinct", 
+  "substring with exactly k different", "character count"
+- For substring problems with character constraints
+- When you need to find specific substring patterns
+- Related to "Longest Substring with k Distinct Characters"
+
+ALGORITHM LOGIC:
+Enumerate all substrings and check character constraint:
+1. For each starting position i:
+   - Initialize frequency map and unique counter
+   - For each ending position j >= i:
+     - Add character s[j] to frequency map
+     - If first occurrence of this character: increment unique count
+     - If unique == k: add substring to result
+     - If unique > k: break (no point extending further)
+2. Return count of valid substrings
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def countDistinctSubstrings(self, s, k):
+        n = len(s)
+        result = set()
+```
+Lines 1-4: Initialize:
+- s: input string
+- k: number of distinct characters required
+- n: string length
+- result: set to store unique substrings matching criteria
+
+```python
+        for i in range(n):
+            freq = {}
+            unique = 0
+```
+Lines 6-8: Outer loop for starting position:
+- i: starting index of substring
+- freq: frequency map of characters in current substring
+- unique: count of distinct characters
+
+```python
+            for j in range(i, n):
+                if s[j] not in freq:
+                    freq[s[j]] = 1
+                    unique += 1
+                else:
+                    freq[s[j]] += 1
+```
+Lines 10-15: Inner loop for ending position:
+- j: ending index of substring
+- If s[j] not in freq:
+  - First occurrence of this character
+  - Add to frequency map with count 1
+  - Increment unique count
+- Else: character already exists, increment its frequency
+
+```python
+                if unique == k:
+                    result.add(s[i:j+1])
+                elif unique > k:
+                    break
+```
+Lines 17-20: Check and add to result:
+- If unique == k: substring has exactly k distinct characters
+  - Add to result set (set ensures no duplicates)
+- If unique > k: already exceeded k distinct characters
+  - Further extending from position i won't help
+  - Break inner loop (optimization)
+
+```python
+        return len(result)
+```
+Line 22: Return count of valid substrings
+
+TIME COMPLEXITY: O(n²) - Nested loops
+SPACE COMPLEXITY: O(n) - Set and frequency map
+
+EXAMPLE WALKTHROUGH:
+s = "abcbdfgcheaa", k = 2
+
+Substrings with exactly 2 distinct characters:
+Starting from i=0 ('a'):
+- j=0: 'a' → unique=1
+- j=1: 'ab' → unique=2 → ADD "ab"
+- j=2: 'abc' → unique=3 > 2 → BREAK
+
+Starting from i=1 ('b'):
+- j=1: 'b' → unique=1
+- j=2: 'bc' → unique=2 → ADD "bc"
+- j=3: 'bcb' → unique=2 (freq{'b':2, 'c':1}) → ADD "bcb"
+- j=4: 'bcbd' → unique=3 > 2 → BREAK
+
+... (continue for all starting positions)
+
+Result: {"ab", "bc", "bcb", "cd", "cdf", ...} with length count
+
+================================================================================
+14. UNIQUE PATHS IN GRID
+================================================================================
+
+FILE: uniquepaths.py
+
+PROBLEM CATEGORY: Dynamic Programming / Path Counting
+DSA CONCEPT: DP Grid, Combinatorics, 2D Array
+
+WHEN TO USE THIS APPROACH:
+- Keywords: "unique paths", "number of paths", "grid traversal", 
+  "ways to reach", "right and down only", "grid combinations"
+- Path counting in grids
+- When movement is restricted (usually right and down)
+- Combinatorial counting problems
+- Can also solve with mathematics: C(m+n-2, m-1)
+
+ALGORITHM LOGIC:
+Dynamic Programming approach:
+- dp[i][j] = number of ways to reach cell (i,j)
+- Can only reach (i,j) from (i-1,j) or (i,j-1)
+- dp[i][j] = dp[i-1][j] + dp[i][j-1]
+- Base case: First row and column all 1's (only one way to reach)
+
+CODE LINE-BY-LINE EXPLANATION:
+
+```python
+class Solution:
+    def uniquePaths(self, m, n):
+        dp = [[0 for _ in range(n)] for _ in range(m)]
+```
+Lines 1-3: Create DP table:
+- m: number of rows
+- n: number of columns
+- dp: (m x n) table to store path counts
+
+```python
+        for i in range(m):
+            dp[i][0] = 1
+        for j in range(n):
+            dp[0][j] = 1
+```
+Lines 5-8: Initialize base cases:
+- First column (j=0): only one way to reach (go down)
+- First row (i=0): only one way to reach (go right)
+
+```python
+        for i in range(1, m):
+            for j in range(1, n):
+                dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+```
+Lines 10-12: Fill DP table:
+- For each cell (i, j) (starting from row 1, column 1):
+  - Can reach from top: dp[i-1][j] ways
+  - Can reach from left: dp[i][j-1] ways
+  - Total: sum of both
+
+```python
+        return dp[m - 1][n - 1]
+```
+Line 14: Return paths to bottom-right corner
+
+TIME COMPLEXITY: O(m * n) - Fill entire grid
+SPACE COMPLEXITY: O(m * n) - DP table
+
+EXAMPLE WALKTHROUGH:
+m = 7 (7 rows), n = 3 (3 columns)
+
+Initial table with base cases:
+```
+  0  1  2
+0 1  1  1
+1 1  ?  ?
+2 1  ?  ?
+3 1  ?  ?
+4 1  ?  ?
+5 1  ?  ?
+6 1  ?  ?
+```
+
+Filling table:
+```
+  0  1  2
+0 1  1  1
+1 1  2  3
+2 1  3  6
+3 1  4  10
+4 1  5  15
+5 1  6  21
+6 1  7  28
+```
+
+Detailed calculation:
+dp[1][1] = dp[0][1] + dp[1][0] = 1 + 1 = 2
+dp[1][2] = dp[0][2] + dp[1][1] = 1 + 2 = 3
+dp[2][1] = dp[1][1] + dp[2][0] = 2 + 1 = 3
+dp[2][2] = dp[1][2] + dp[2][1] = 3 + 3 = 6
+...
+dp[6][2] = dp[5][2] + dp[6][1] = 21 + 7 = 28
+
+Result: 28 unique paths from (0,0) to (6,2)
+
+Mathematical verification: C(7+3-2, 7-1) = C(8, 6) = 28 ✓
+
+================================================================================
+                         SUMMARY COMPARISON TABLE
+================================================================================
+
+Algorithm          | Category        | Time      | Space    | Key Pattern
+-------------------|-----------------|-----------|----------|------------------
+Array to Tree      | Tree Building   | O(n)      | O(h)     | Index-based mapping
+BFS                | Graph Traversal | O(V+E)    | O(V)     | Queue, Level-order
+LCS                | String DP       | O(n*m)    | O(n*m)   | 2D table, matching
+Detect Cycle       | Hashing         | O(n)      | O(n)     | Set lookups
+Height of Tree     | Tree Recursion  | O(n)      | O(h)     | DFS, max calculation
+Longest Substring  | Sliding Window  | O(n)      | O(k)     | Two pointers
+Min Platforms      | Sorting/Events  | O(nlogn)  | O(1)     | Two pointers on sorted
+Min Coins          | DP              | O(V*C)    | O(V)     | Unbounded knapsack
+Number of Islands  | Graph DFS       | O(m*n)    | O(m*n)   | Component marking
+Generate Parens    | Backtracking    | O(4^n/√n) | O(n)     | Valid constraints
+Min Swaps          | Optimization    | O(n)      | O(1)     | Compare strategies
+Season             | Conditionals    | O(1)      | O(1)     | Range mapping
+Unique Chars       | Substrings      | O(n²)     | O(n)     | Character tracking
+Unique Paths       | Grid DP         | O(m*n)    | O(m*n)   | Recurrence relation
+
+================================================================================
+                      QUESTION KEYWORD GUIDE
+================================================================================
+
+When you see these keywords in a problem, consider using these approaches:
+
+TREE PROBLEMS:
+✓ "construct from array" → Array to Binary Tree (index mapping)
+✓ "height", "depth" → Height of Tree (DFS recursion)
+✓ "level order" → BFS (queue-based traversal)
+
+GRAPH PROBLEMS:
+✓ "shortest path" (unweighted) → BFS (single source)
+✓ "number of islands/regions" → DFS (component counting)
+✓ "connected components" → DFS or BFS (traversal)
+✓ "cycle detection" → Hashing or advanced (Floyd's for linked list)
+
+STRING PROBLEMS:
+✓ "longest common subsequence" → DP (2D table)
+✓ "longest substring without repeat" → Sliding Window (two pointers)
+✓ "distinct characters" → Character frequency tracking
+✓ "substrings with k distinct" → Nested loops with frequency map
+
+ARRAY PROBLEMS:
+✓ "minimum/maximum platforms" → Sorting + two pointers (events)
+✓ "segregate elements" → Counting positions (optimization)
+✓ "detect duplicate" → Hashing (set)
+
+DYNAMIC PROGRAMMING:
+✓ "minimum coins" → DP (unbounded knapsack pattern)
+✓ "unique paths" → Grid DP (recurrence relation)
+✓ "ways to reach" → Combinatorial DP
+✓ "minimum cost" → DP (optimization)
+
+BACKTRACKING:
+✓ "generate all valid" → Backtracking (constraints tracking)
+✓ "all combinations" → Recursive with validation
+✓ "balanced expressions" → Backtracking with counters
+
+================================================================================
+                         IMPORTANT PATTERNS
+================================================================================
+
+1. SLIDING WINDOW PATTERN:
+   - Use two pointers (start, end)
+   - Expand window by moving end
+   - Shrink window when condition violated
+   - Track global maximum/minimum
+   Example: Longest Substring Without Repeating
+
+2. TWO POINTER TECHNIQUE:
+   - Sort arrays first
+   - Use two pointers from different directions
+   - Move based on comparison
+   Example: Minimum Platforms (after sorting)
+
+3. DYNAMIC PROGRAMMING:
+   - Define dp[state] = answer for state
+   - Find recurrence relation
+   - Initialize base cases
+   - Fill table in order
+   Examples: LCS, Min Coins, Unique Paths
+
+4. DFS/GRAPH TRAVERSAL:
+   - Use recursion or explicit stack
+   - Mark visited nodes
+   - Explore all neighbors
+   Examples: Number of Islands, Array to Tree
+
+5. BFS/LEVEL-ORDER:
+   - Use queue for level-order traversal
+   - Process nodes level by level
+   - Perfect for shortest path in unweighted graphs
+   Examples: BFS, Tree Construction from Array
+
+6. BACKTRACKING:
+   - Build solution incrementally
+   - Validate constraints
+   - Undo choices (backtrack)
+   - Generate all valid solutions
+   Example: Generate Parentheses
+
+7. HASHING/SET:
+   - Use set for O(1) lookup
+   - Frequency map for counting
+   - Trade space for speed
+   Examples: Detect Cycle, Longest Substring
+
+================================================================================
+                     COMMON MISTAKES TO AVOID
+================================================================================
+
+1. Forgetting base cases in recursion (causes infinite loops)
+2. Not handling empty input edge cases
+3. Using wrong time complexity algorithm (O(n²) instead of O(n))
+4. Not clearing/resetting data structures between iterations
+5. Confusing substring (contiguous) with subsequence (not contiguous)
+6. Off-by-one errors in array indexing
+7. Not properly marking visited nodes (infinite loops in graphs)
+8. Forgetting to sort when order matters
+9. Not checking if solution exists (dp[target] = infinity)
+10. Using global variables instead of parameters (scope issues)
+
+================================================================================
+                      PRACTICE RECOMMENDATIONS
+================================================================================
+
+BEGINNER LEVEL:
+1. Season (conditional logic)
+2. Detect Cycle (hashing)
+3. Array to Binary Tree (index mapping)
+
+INTERMEDIATE LEVEL:
+4. Height of Tree (recursion)
+5. Unique Paths (basic DP)
+6. Longest Substring (sliding window)
+7. Generate Parentheses (backtracking)
+
+ADVANCED LEVEL:
+8. LCS (2D DP)
+9. Min Coins (unbounded DP)
+10. BFS (graph theory)
+11. Number of Islands (DFS/component finding)
+12. Min Platforms (event ordering)
+13. Unique Characters (substring enumeration)
+14. Min Swaps (optimization/comparison)
+
+SUGGESTED STUDY ORDER:
+Week 1: Season, Detect Cycle, Array to Tree
+Week 2: Height of Tree, Unique Paths
+Week 3: Longest Substring, LCS
+Week 4: Generate Parentheses, Min Coins
+Week 5: BFS, Number of Islands
+Week 6: Min Platforms, Unique Characters
+Week 7: Min Swaps, Review all concepts
+Week 8: Practice variations and similar problems
+
+================================================================================
+                          END OF GUIDE
+================================================================================
+
+This comprehensive guide covers all 14 problems from the prevoiusyearQuestions
+folder with detailed explanations of:
+- Problem category and DSA concepts
+- When and why to use each approach
+- Line-by-line code walkthroughs
+- Time and space complexity analysis
+- Complete example walkthroughs
+- Keyword identification guide
+- Common patterns and mistakes to avoid
+- Practice recommendations
+
+Study this guide alongside the original code files for best understanding.
+
+Good luck with your DSA preparation!
+================================================================================

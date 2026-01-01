@@ -1,0 +1,1043 @@
+================================================================================
+                    PYTHON PROGRAMMING CODE GUIDE
+           WITH LINE-BY-LINE EXPLANATIONS IN ENGLISH AND TELUGU
+================================================================================
+Created for beginners to understand programming concepts step by step.
+
+================================================================================
+1. FIRST NON-REPEATING CHARACTER (1st-non-repeating.py)
+================================================================================
+
+PURPOSE: Find the first non-repeating character in each position as we read the string
+
+CODE:
+------
+class Solution: 
+    def firstNonRepeating(self, s): 
+        freq = {} 
+        result = [] 
+ 
+        for ch in s: 
+            freq[ch] = freq.get(ch, 0) + 1 
+ 
+            found = False 
+            for key in freq: 
+                if freq[key] == 1: 
+                    result.append(key) 
+                    found = True 
+                    break 
+ 
+            if not found: 
+                result.append('#') 
+ 
+        return "".join(result)
+    
+obj = Solution()
+print(obj.firstNonRepeating("aabbccde"))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: We create a container (class) named "Solution" to organize our code.
+TELUGU: "Solution" పేరు ఉన్న కంటైనర్ (క్లాస్) ని సృష్టిస్తుంది, ఇది కోడ్‌ను నిర్వహించడానికి ఉపయోగించబడుతుంది.
+
+Line 2: def firstNonRepeating(self, s):
+ENGLISH: We define a function (method) named "firstNonRepeating" that takes a string 's' as input. "self" refers to the object itself.
+TELUGU: "firstNonRepeating" పేరున్న ఫంక్షన్‌ను నిర్వచిస్తుంది, ఇది స్ట్రింగ్ 's' ను ఇన్‌పుట్‌గా తీసుకుంటుంది.
+
+Line 3: freq = {}
+ENGLISH: Create an empty dictionary (container) to store the frequency (count) of each character.
+TELUGU: ప్రతి అక్షరం యొక్క ఫ్రీక్వెన్సీ (లెక్కను) నిల్వ చేయడానికి ఖాళీ నిఘంటువు (Dictionary) సృష్టిస్తుంది.
+
+Line 4: result = []
+ENGLISH: Create an empty list to store the results.
+TELUGU: ఫలితాలను సంచయించడానికి ఖాళీ జాబితా (List) సృష్టిస్తుంది.
+
+Line 6: for ch in s:
+ENGLISH: Loop through each character in the string 's'.
+TELUGU: స్ట్రింగ్ 's' లోని ప్రతి అక్షరం ద్వారా లూప్‌ను నిర్వహిస్తుంది.
+
+Line 7: freq[ch] = freq.get(ch, 0) + 1
+ENGLISH: For each character, increase its count in the frequency dictionary. If it doesn't exist, start with 0.
+TELUGU: ప్రతి అక్షరం కోసం, ఫ్రీక్వెన్సీ నిఘంటువులో దాని లెక్కను పెంచుతుంది.
+
+Line 9: found = False
+ENGLISH: Create a flag to track whether we found a non-repeating character.
+TELUGU: పునరావృతం కాని అక్షరం కనుగొనబడిందో లేదో ట్రాక్ చేయడానికి ఫ్లాగ్ సృష్టిస్తుంది.
+
+Line 10: for key in freq:
+ENGLISH: Loop through all characters in the frequency dictionary.
+TELUGU: ఫ్రీక్వెన్సీ నిఘంటువులోని అన్ని అక్షరాల ద్వారా లూప్‌ను నిర్వహిస్తుంది.
+
+Line 11: if freq[key] == 1:
+ENGLISH: Check if this character appears only once (is non-repeating).
+TELUGU: ఈ అక్షరం కేవలం ఒకసారి కనిపిస్తుందో లేదో తనిఖీ చేస్తుంది.
+
+Line 12: result.append(key)
+ENGLISH: If yes, add it to our result list.
+TELUGU: అయితే, దానిని ఫలితం జాబితాకు జోడిస్తుంది.
+
+Line 13: found = True
+ENGLISH: Mark that we found a non-repeating character.
+TELUGU: పునరావృతం కాని అక్షరం కనుగొనబడిందని సూచిస్తుంది.
+
+Line 14: break
+ENGLISH: Stop searching (exit the inner loop).
+TELUGU: అన్వేషణ ఆపివేస్తుంది (లోపల ఉన్న లూప్ నుండి బయటకు వెళ్ళుతుంది).
+
+Line 16: if not found:
+ENGLISH: If we didn't find any non-repeating character.
+TELUGU: ఏ పునరావృతం కాని అక్షరం కనుగొనబడితే.
+
+Line 17: result.append('#')
+ENGLISH: Add a '#' symbol to indicate no non-repeating character exists.
+TELUGU: పునరావృతం కాని అక్షరం లేనందుకు '#' సంకేతం జోడిస్తుంది.
+
+Line 19: return "".join(result)
+ENGLISH: Join all characters in result list into a single string and return it.
+TELUGU: ఫలితం జాబితాలోని అన్ని అక్షరాలను ఒక స్ట్రింగ్‌గా జోడిస్తుంది మరియు తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: "aabbccde"
+Output: "# # # # d e d e"
+
+================================================================================
+2. ARMSTRONG NUMBER (Armstorng.py)
+================================================================================
+
+PURPOSE: Check if a number is an Armstrong number (narcissistic number)
+An Armstrong number is a number that equals the sum of its own digits each raised to the power of the number of digits.
+For example: 153 = 1³ + 5³ + 3³ = 153
+
+CODE:
+-----
+class solution:
+    def isArmstrong(self, n): 
+        digits = str(n) 
+        power = len(digits) 
+        total = 0 
+ 
+        for d in digits: 
+            total += int(d) ** power 
+        return total == n
+
+obj = solution()
+print(obj.isArmstrong(153))
+
+EXPLANATION:
+-----------
+
+Line 1: class solution:
+ENGLISH: Create a class named "solution" to hold our Armstrong number checker.
+TELUGU: "solution" పేరువు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def isArmstrong(self, n):
+ENGLISH: Define a function that checks if number 'n' is an Armstrong number.
+TELUGU: సంఖ్య 'n' అర్మ్‌స్ట్రాంగ్ సంఖ్యకు సంబంధించినదో లేదో తనిఖీ చేసే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: digits = str(n)
+ENGLISH: Convert the number to a string to easily access each digit.
+TELUGU: సంఖ్యను స్ట్రింగ్‌కు మార్చుతుంది, తద్వారా ప్రతి అంకెను సులభంగా యాక్సెస్ చేయవచ్చు.
+
+Line 4: power = len(digits)
+ENGLISH: Count how many digits are in the number. This count is the power we'll use.
+TELUGU: సంఖ్యలో ఎన్ని అంకెలు ఉన్నాయో లెక్కించుతుంది.
+
+Line 5: total = 0
+ENGLISH: Initialize a variable to store the sum of digits raised to the power.
+TELUGU: శక్తికి పెంచిన అంకెల సమ్మ నిల్వ చేయడానికి వేరియబుల్ ప్రారంభ చేస్తుంది.
+
+Line 7: for d in digits:
+ENGLISH: Loop through each digit in the number (as a string).
+TELUGU: సంఖ్యలోని ప్రతి అంకె ద్వారా లూప్‌ను నిర్వహిస్తుంది.
+
+Line 8: total += int(d) ** power
+ENGLISH: Convert digit back to a number, raise it to the power, and add it to total.
+TELUGU: అంకెను సంఖ్యకు మార్చుతుంది, దానిని శక్తికి పెంచుతుంది, మరియు మొత్తానికి జోడిస్తుంది.
+
+Line 9: return total == n
+ENGLISH: Check if the total equals the original number. Return True if yes, False if no.
+TELUGU: మొత్తం అసలు సంఖ్యకు సమానమైనదో లేదో తనిఖీ చేస్తుంది.
+
+EXAMPLE:
+Input: 153
+Calculation: 1³ + 5³ + 3³ = 1 + 125 + 27 = 153
+Output: True
+
+================================================================================
+3. BINARY CONVERTER (binaryconverter.py)
+================================================================================
+
+PURPOSE: Convert a decimal number to its binary representation
+
+CODE:
+-----
+class solution:
+    def binary(self, n):
+        result = ""
+        if n == 0:
+            return "0"
+        while n > 0:
+            result = str(n % 2) + result
+            n = n // 2
+        return result.zfill(30)
+
+obj = solution()
+print(obj.binary(2))
+
+EXPLANATION:
+-----------
+
+Line 1: class solution:
+ENGLISH: Create a class to hold the binary conversion function.
+TELUGU: బైనరీ మార్పిడి ఫంక్షన్‌ను కలిగి ఉండటానికి క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def binary(self, n):
+ENGLISH: Define a function to convert number 'n' to binary.
+TELUGU: సంఖ్య 'n'ను బైనరీకు మార్చే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: result = ""
+ENGLISH: Create an empty string to build the binary representation.
+TELUGU: బైనరీ ప్రాతినిధ్యాన్ని నిర్మించడానికి ఖాళీ స్ట్రింగ్ సృష్టిస్తుంది.
+
+Line 4: if n == 0:
+ENGLISH: Check if the number is 0.
+TELUGU: సంఖ్య 0 కు సమానమైనదో లేదో తనిఖీ చేస్తుంది.
+
+Line 5: return "0"
+ENGLISH: If it is 0, directly return "0" as its binary form.
+TELUGU: అది 0 అయితే, "0" ను తిరిగి ఇస్తుంది.
+
+Line 6: while n > 0:
+ENGLISH: Loop as long as the number is greater than 0.
+TELUGU: సంఖ్య 0 కంటే ఎక్కువ ఉన్నంత వరకు లూప్ నిర్వహిస్తుంది.
+
+Line 7: result = str(n % 2) + result
+ENGLISH: Get the remainder when divided by 2 (which is 0 or 1), add it to the front of result.
+TELUGU: 2 చేత భాగిస్తే మిగిలిన భాగం (0 లేదా 1) ను ఫలితం ముందుకు జోడిస్తుంది.
+
+Line 8: n = n // 2
+ENGLISH: Divide the number by 2 (integer division), store it back in n.
+TELUGU: సంఖ్యను 2 చేత భాగిస్తుంది (పూర్ణ సంఖ్య విభజన), దానిని 'n' లో నిల్వ చేస్తుంది.
+
+Line 9: return result.zfill(30)
+ENGLISH: Return the binary string, padded with zeros on the left to make it 30 characters long.
+TELUGU: బైనరీ స్ట్రింగ్‌ను ఎడమ వైపున సున్నాలతో 30 అక్షరాల పొడవు చేయడానికి తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: 2
+Binary conversion: 2 = 10 in binary
+Output: "000000000000000000000000000010"
+
+================================================================================
+4. COUNT DIGITS (count.py)
+================================================================================
+
+PURPOSE: Count how many digits (0-9) are in a string
+
+CODE:
+-----
+class Solution:
+    def countdigits(self, n):
+        count = 0
+        for ch in n:
+            if ch.isdigit():
+                count += 1
+        return count
+
+obj = Solution()
+print(obj.countdigits("879"))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for our digit counter.
+TELUGU: అంకెల లెక్కదారు కోసం "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def countdigits(self, n):
+ENGLISH: Define a function that counts digits in string 'n'.
+TELUGU: స్ట్రింగ్ 'n' లోని అంకెలను లెక్కించే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: count = 0
+ENGLISH: Initialize a counter variable to 0.
+TELUGU: లెక్కదారు వేరియబుల్‌ను 0కి ప్రారంభ చేస్తుంది.
+
+Line 4: for ch in n:
+ENGLISH: Loop through each character in the string.
+TELUGU: స్ట్రింగ్‌లోని ప్రతి అక్షరం ద్వారా లూప్‌ను నిర్వహిస్తుంది.
+
+Line 5: if ch.isdigit():
+ENGLISH: Check if the character is a digit (0-9).
+TELUGU: అక్షరం అంకెకు (0-9) సంబంధించినదో లేదో తనిఖీ చేస్తుంది.
+
+Line 6: count += 1
+ENGLISH: If it is a digit, increase the counter by 1.
+TELUGU: ఇది అంకెకు సంబంధించినదైతే, లెక్కదారిని 1 చేత పెంచుతుంది.
+
+Line 7: return count
+ENGLISH: Return the total count of digits.
+TELUGU: ఫలితం అంకెల మొత్తం లెక్కను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: "879"
+All characters are digits, so count = 3
+Output: 3
+
+================================================================================
+5. DOOR STATUS (doors.py)
+================================================================================
+
+PURPOSE: Determine if a door is open or closed based on the door number
+A door is open if its number is a perfect square (1, 4, 9, 16, 25, etc.)
+
+CODE:
+-----
+class Solution: 
+    def doorStatus(self, n): 
+        if int(n**0.5) ** 2 == n: 
+            return "open" 
+        return "closed" 
+
+obj = Solution()
+print(obj.doorStatus(4))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for the door status checker.
+TELUGU: తలుపు స్థితి తనిఖీదారు కోసం "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def doorStatus(self, n):
+ENGLISH: Define a function that checks the status of door number 'n'.
+TELUGU: తలుపు సంఖ్య 'n' యొక్క స్థితిని తనిఖీ చేసే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: if int(n**0.5) ** 2 == n:
+ENGLISH: Check if 'n' is a perfect square by calculating its square root, converting to integer, squaring it again, and comparing with original n.
+TELUGU: 'n' ఒక సంపూర్ణ చతురస్రమైనదో లేదో తనిఖీ చేస్తుంది.
+
+Line 4: return "open"
+ENGLISH: If n is a perfect square, the door is open.
+TELUGU: 'n' సంపూర్ణ చతురస్రమైతే, తలుపు తెరిచి ఉంటుంది.
+
+Line 5: return "closed"
+ENGLISH: Otherwise, the door is closed.
+TELUGU: లేకపోతే, తలుపు మూయబడి ఉంటుంది.
+
+EXAMPLE:
+Input: 4
+Square root of 4 = 2, 2² = 4, which equals input
+Output: "open"
+
+================================================================================
+6. FIBONACCI NUMBERS (fibonacci.py)
+================================================================================
+
+PURPOSE: Generate the first 'n' Fibonacci numbers
+The Fibonacci sequence is: 0, 1, 1, 2, 3, 5, 8, 13... where each number is the sum of the previous two
+
+CODE:
+-----
+class Solution: 
+    def fibonacciNumbers(self, n): 
+        if n == 1: 
+            return [0] 
+ 
+        fib = [0, 1] 
+        for i in range(2, n): 
+            fib.append(fib[i-1] + fib[i-2]) 
+ 
+        return fib[:n] 
+
+obj = Solution()
+print(obj.fibonacciNumbers(5))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for Fibonacci number generator.
+TELUGU: ఫిబోనాచ్చీ సంఖ్య జనరేటర్ కోసం "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def fibonacciNumbers(self, n):
+ENGLISH: Define a function to generate the first 'n' Fibonacci numbers.
+TELUGU: మొదటి 'n' ఫిబోనాచ్చీ సంఖ్యలను జనరేట్ చేసే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: if n == 1:
+ENGLISH: Check if we only need 1 Fibonacci number.
+TELUGU: మనకు 1 ఫిబోనాచ్చీ సంఖ్య మాత్రమే అవసరమైనదో లేదో తనిఖీ చేస్తుంది.
+
+Line 4: return [0]
+ENGLISH: If yes, return a list containing only 0.
+TELUGU: అయితే, కేవలం 0 కలిగిన జాబితాను తిరిగి ఇస్తుంది.
+
+Line 6: fib = [0, 1]
+ENGLISH: Initialize the list with the first two Fibonacci numbers (0 and 1).
+TELUGU: మొదటి రెండు ఫిబోనాచ్చీ సంఖ్యలతో (0 మరియు 1) జాబితాను ప్రారంభ చేస్తుంది.
+
+Line 7: for i in range(2, n):
+ENGLISH: Loop from index 2 up to (but not including) n.
+TELUGU: ఇండెక్స్ 2 నుండి n (కలిష్టంగా కాకుండా) వరకు లూప్ నిర్వహిస్తుంది.
+
+Line 8: fib.append(fib[i-1] + fib[i-2])
+ENGLISH: Add a new Fibonacci number by summing the previous two numbers.
+TELUGU: మునుపటి రెండు సంఖ్యలను జోడించి ఒక కొత్త ఫిబోనాచ్చీ సంఖ్యను జోడిస్తుంది.
+
+Line 10: return fib[:n]
+ENGLISH: Return the list containing the first 'n' Fibonacci numbers.
+TELUGU: మొదటి 'n' ఫిబోనాచ్చీ సంఖ్యలను కలిగిన జాబితాను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: 5
+Output: [0, 1, 1, 2, 3]
+
+================================================================================
+7. MATRIX ADDITION (MatrixAdd.py)
+================================================================================
+
+PURPOSE: Add two matrices of the same size
+
+CODE:
+-----
+class solution:
+    def Madd(self,A,B):
+        n =len(A)
+        m =len(A[0])
+        result = [[0]*m for _ in range(n)]
+        for i in range(n):
+            for j in range(m):
+                result[i][j] = A[i][j] + B[i][j]
+        return result
+
+obj = solution()
+A = [[1,2,3]]
+B = [[9,8,7]]
+print(obj.Madd(A,B))
+
+EXPLANATION:
+-----------
+
+Line 1: class solution:
+ENGLISH: Create a class named "solution" for matrix addition.
+TELUGU: మాతృక సంకలనం కోసం "solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def Madd(self,A,B):
+ENGLISH: Define a function that adds two matrices A and B.
+TELUGU: రెండు మాతృకలను A మరియు B జోడించే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: n = len(A)
+ENGLISH: Get the number of rows in matrix A.
+TELUGU: మాతృక A లో వరుసల సంఖ్యను పొందుతుంది.
+
+Line 4: m = len(A[0])
+ENGLISH: Get the number of columns in matrix A.
+TELUGU: మాతృక A లో నిలువు వరుసల సంఖ్యను పొందుతుంది.
+
+Line 5: result = [[0]*m for _ in range(n)]
+ENGLISH: Create a result matrix filled with zeros, with the same dimensions as A and B.
+TELUGU: A మరియు B వలె ఉన్న ఒకే కొలతలతో సున్నాలతో నిండిన ఫలితం మాతృకను సృష్టిస్తుంది.
+
+Line 6: for i in range(n):
+ENGLISH: Loop through each row.
+TELUGU: ప్రతి వరసను ద్వారా లూప్ నిర్వహిస్తుంది.
+
+Line 7: for j in range(m):
+ENGLISH: Loop through each column.
+TELUGU: ప్రతి నిలువు వరసను ద్వారా లూప్ నిర్వహిస్తుంది.
+
+Line 8: result[i][j] = A[i][j] + B[i][j]
+ENGLISH: Add corresponding elements from matrices A and B, store in result.
+TELUGU: మాతృకల A మరియు B నుండి సంబంధిత మూలకాలను జోడిస్తుంది, ఫలితంలో నిల్వ చేస్తుంది.
+
+Line 9: return result
+ENGLISH: Return the resulting matrix.
+TELUGU: ఫలితం మాతృకను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: A = [[1,2,3]], B = [[9,8,7]]
+Output: [[10, 10, 10]]
+
+================================================================================
+8. MAXIMUM PROFIT (min-max.py)
+================================================================================
+
+PURPOSE: Find the maximum profit from buying and selling a stock once
+
+CODE:
+-----
+class Solution: 
+    def maximumProfit(self, prices): 
+        min_price = prices[0] 
+        max_profit = 0 
+ 
+        for price in prices: 
+            min_price = min(min_price, price) 
+            max_profit = max(max_profit, price - min_price) 
+ 
+        return max_profit
+
+obj = Solution()
+print(obj.maximumProfit([1,2,3,4,5,6]))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for the profit calculator.
+TELUGU: లాభ కాలిక్యులేటర్ కోసం "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def maximumProfit(self, prices):
+ENGLISH: Define a function that finds the maximum profit from a list of prices.
+TELUGU: ధరల జాబితా నుండి గరిష్ఠ లాభాన్ని కనుగొనే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: min_price = prices[0]
+ENGLISH: Initialize min_price with the first price in the list.
+TELUGU: జాబితాలోని మొదటి ధరతో min_price ను ప్రారంభ చేస్తుంది.
+
+Line 4: max_profit = 0
+ENGLISH: Initialize max_profit to 0 (no profit initially).
+TELUGU: max_profit ను 0కి ప్రారంభ చేస్తుంది (ప్రారంభంలో లాభం లేదు).
+
+Line 6: for price in prices:
+ENGLISH: Loop through each price in the list.
+TELUGU: జాబితాలోని ప్రతి ధర ద్వారా లూప్ నిర్వహిస్తుంది.
+
+Line 7: min_price = min(min_price, price)
+ENGLISH: Update min_price to be the minimum between current min_price and current price.
+TELUGU: min_price ను ప్రస్తుత min_price మరియు ప్రస్తుత ధర మధ్య కనిష్ఠంగా నవీకరించుతుంది.
+
+Line 8: max_profit = max(max_profit, price - min_price)
+ENGLISH: Calculate profit (current price minus minimum price seen so far) and update max_profit if this is larger.
+TELUGU: లాభాన్ని (ప్రస్తుత ధర మైనస్ ఇదివరకు కనిపించిన కనిష్ఠ ధర) లెక్కించుతుంది.
+
+Line 10: return max_profit
+ENGLISH: Return the maximum profit found.
+TELUGU: కనుగొనిన గరిష్ఠ లాభాన్ని తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: [1, 2, 3, 4, 5, 6]
+Max profit: Buy at 1, sell at 6, profit = 5
+Output: 5
+
+================================================================================
+9. MIDDLE OF THREE (minof3.py)
+================================================================================
+
+PURPOSE: Find the middle value among three numbers
+
+CODE:
+-----
+class solution:
+    def middle(self,a,b,c):
+        return a+b+c - max(a,b,c) - min(a,b,c)
+
+obj=solution()
+print(obj.middle(10,5,8))
+
+EXPLANATION:
+-----------
+
+Line 1: class solution:
+ENGLISH: Create a class named "solution" for the middle finder.
+TELUGU: మధ్య ఖోజేందుకు "solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def middle(self,a,b,c):
+ENGLISH: Define a function that finds the middle value among three numbers a, b, and c.
+TELUGU: మూడు సంఖ్యల a, b, మరియు c మధ్య మధ్య విలువను కనుగొనే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: return a+b+c - max(a,b,c) - min(a,b,c)
+ENGLISH: Return the sum of all three numbers minus the maximum and minimum, which gives the middle value.
+TELUGU: మూడు సంఖ్యల మొత్తం నుండి గరిష్ఠం మరియు కనిష్ఠం తీసివేయడం, ఇది మధ్య విలువను ఇస్తుంది.
+
+EXAMPLE:
+Input: a=10, b=5, c=8
+Calculation: 10+5+8 - max(10,5,8) - min(10,5,8) = 23 - 10 - 5 = 8
+Output: 8
+
+================================================================================
+10. PRODUCT SUM (ProdSum.py)
+================================================================================
+
+PURPOSE: Find the maximum sum by multiplying elements from two sorted arrays
+
+CODE:
+-----
+class Solution: 
+    def maxSum(self, A, B): 
+        A.sort() 
+        B.sort() 
+        total = 0 
+ 
+        for i in range(len(B)): 
+            total += A[i] * B[i] 
+ 
+        return total
+
+obj = Solution()
+A = [1, 4, 2]
+B = [5, 4, 4]
+print(obj.maxSum(A, B))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for the product sum calculator.
+TELUGU: ఉత్పత్తి సమ్మ కాలిక్యులేటర్ కోసం "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def maxSum(self, A, B):
+ENGLISH: Define a function that calculates the maximum sum of products from two arrays.
+TELUGU: రెండు శ్రేణుల నుండి ఉత్పత్తుల గరిష్ఠ సమ్మను లెక్కించే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: A.sort()
+ENGLISH: Sort array A in ascending order.
+TELUGU: శ్రేణి A ను ఆరోహణ క్రమంలో క్రమబద్ధీకరిస్తుంది.
+
+Line 4: B.sort()
+ENGLISH: Sort array B in ascending order.
+TELUGU: శ్రేణి B ను ఆరోహణ క్రమంలో క్రమబద్ధీకరిస్తుంది.
+
+Line 5: total = 0
+ENGLISH: Initialize total to store the sum of products.
+TELUGU: ఉత్పత్తుల సమ్మ నిల్వ చేయడానికి మొత్తాన్ని ప్రారంభ చేస్తుంది.
+
+Line 7: for i in range(len(B)):
+ENGLISH: Loop through each index in array B.
+TELUGU: శ్రేణి B లో ప్రతి ఇండెక్స్‌ను ద్వారా లూప్ నిర్వహిస్తుంది.
+
+Line 8: total += A[i] * B[i]
+ENGLISH: Multiply corresponding elements from A and B, add to total.
+TELUGU: A మరియు B నుండి సంబంధిత మూలకాలను గుణిస్తుంది, మొత్తానికి జోడిస్తుంది.
+
+Line 10: return total
+ENGLISH: Return the total sum of products.
+TELUGU: ఉత్పత్తుల మొత్తం సమ్మను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: A = [1, 4, 2], B = [5, 4, 4]
+After sorting: A = [1, 2, 4], B = [4, 4, 5]
+Calculation: (1*4) + (2*4) + (4*5) = 4 + 8 + 20 = 32
+Output: 32
+
+================================================================================
+11. REMOVE DUPLICATES (remove-duplicates.py)
+================================================================================
+
+PURPOSE: Remove duplicate elements from a sorted array in-place
+
+CODE:
+-----
+class Solution: 
+    def removeDuplicates(self, arr): 
+        if not arr: 
+            return 0 
+ 
+        index = 1 
+        for i in range(1, len(arr)): 
+            if arr[i] != arr[i-1]: 
+                arr[index] = arr[i] 
+                index += 1 
+ 
+        return index
+
+obj = Solution()
+print(obj.removeDuplicates([1,2,2,3,4,4,5]))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for duplicate remover.
+TELUGU: నకిలను తీసివేసేందుకు "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def removeDuplicates(self, arr):
+ENGLISH: Define a function that removes duplicates from the array 'arr'.
+TELUGU: శ్రేణి 'arr' నుండి నకిలను తీసివేసే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: if not arr:
+ENGLISH: Check if the array is empty.
+TELUGU: శ్రేణి ఖాళీకానిదో లేదో తనిఖీ చేస్తుంది.
+
+Line 4: return 0
+ENGLISH: If empty, return 0 (no elements).
+TELUGU: ఖాళీ ఉంటే, 0 ను తిరిగి ఇస్తుంది.
+
+Line 6: index = 1
+ENGLISH: Initialize index to 1 (where we'll place unique elements).
+TELUGU: ఇండెక్స్‌ను 1కి ప్రారంభ చేస్తుంది (ఇక్కడ ప్రత్యేక మూలకాలను ఉంచుతాము).
+
+Line 7: for i in range(1, len(arr)):
+ENGLISH: Loop from index 1 to the end of the array.
+TELUGU: ఇండెక్స్ 1 నుండి శ్రేణి ముగింపు వరకు లూప్ నిర్వహిస్తుంది.
+
+Line 8: if arr[i] != arr[i-1]:
+ENGLISH: Check if the current element is different from the previous element.
+TELUGU: ప్రస్తుత మూలకం మునుపటి మూలకం నుండి భిన్నమైనదో లేదో తనిఖీ చేస్తుంది.
+
+Line 9: arr[index] = arr[i]
+ENGLISH: If different (unique), place it at the index position.
+TELUGU: భిన్నమైతే (ప్రత్యేకమైతే), దానిని ఇండెక్స్ స్థానంలో ఉంచుతుంది.
+
+Line 10: index += 1
+ENGLISH: Move to the next position for the next unique element.
+TELUGU: తదుపరి ప్రత్యేక మూలకం కోసం తదుపరి స్థానానికి వెళ్ళుతుంది.
+
+Line 12: return index
+ENGLISH: Return the count of unique elements.
+TELUGU: ప్రత్యేక మూలకాల లెక్కను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: [1, 2, 2, 3, 4, 4, 5]
+After processing: [1, 2, 3, 4, 5, ?, ?]
+Output: 5 (first 5 elements are unique)
+
+================================================================================
+12. REVERSE STRING (reverse.py)
+================================================================================
+
+PURPOSE: Reverse a string
+
+CODE:
+-----
+class Solution: 
+    def reverseString(self, s): 
+        result = "" 
+        for ch in s: 
+            result = ch + result 
+        return result 
+    
+obj = Solution()
+print(obj.reverseString("hello"))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for string reversal.
+TELUGU: స్ట్రింగ్ రివర్సల్ కోసం "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def reverseString(self, s):
+ENGLISH: Define a function that reverses the string 's'.
+TELUGU: స్ట్రింగ్ 's' ను రివర్స్ చేసే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: result = ""
+ENGLISH: Initialize an empty string to build the reversed string.
+TELUGU: రివర్స్డ్ స్ట్రింగ్‌ను నిర్మించడానికి ఖాళీ స్ట్రింగ్ ప్రారంభ చేస్తుంది.
+
+Line 4: for ch in s:
+ENGLISH: Loop through each character in the string.
+TELUGU: స్ట్రింగ్‌లోని ప్రతి అక్షరం ద్వారా లూప్ నిర్వహిస్తుంది.
+
+Line 5: result = ch + result
+ENGLISH: Add each character to the front of the result, effectively reversing the string.
+TELUGU: ప్రతి అక్షరాన్ని ఫలితం ముందుకు జోడిస్తుంది, స్ట్రింగ్‌ను సమర్థవంతంగా రివర్స్ చేస్తుంది.
+
+Line 6: return result
+ENGLISH: Return the reversed string.
+TELUGU: రివర్స్డ్ స్ట్రింగ్‌ను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: "hello"
+Processing: h -> eh -> leh -> lleh -> olleh
+Output: "olleh"
+
+================================================================================
+13. IS SORTED (sorted.py)
+================================================================================
+
+PURPOSE: Check if an array is sorted in ascending order
+
+CODE:
+-----
+class Solution:
+    def isSorted(self, arr) -> bool:
+        for i in range(len(arr) - 1):
+            if arr[i] > arr[i + 1]:
+                return False
+        return True
+
+obj = Solution()
+print(obj.isSorted([9, 10, 12, 15, 20]))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for checking if array is sorted.
+TELUGU: శ్రేణి సార్టు చేయబడిందో లేదో తనిఖీ చేయడానికి "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def isSorted(self, arr) -> bool:
+ENGLISH: Define a function that checks if array 'arr' is sorted. It returns a boolean (True or False).
+TELUGU: శ్రేణి 'arr' సార్టు చేయబడిందో లేదో తనిఖీ చేసే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: for i in range(len(arr) - 1):
+ENGLISH: Loop through the array, comparing each element with the next.
+TELUGU: శ్రేణిను ద్వారా లూప్ నిర్వహిస్తుంది, ప్రతి మూలకాన్ని తదుపరితో సరిపోల్చుతుంది.
+
+Line 4: if arr[i] > arr[i + 1]:
+ENGLISH: Check if current element is greater than the next element.
+TELUGU: ప్రస్తుత మూలకం తదుపరి మూలకం కంటే ఎక్కువానిదో లేదో తనిఖీ చేస్తుంది.
+
+Line 5: return False
+ENGLISH: If yes, array is not sorted, so return False.
+TELUGU: అయితే, శ్రేణి సార్టు చేయబడలేదు, కాబట్టి False ను తిరిగి ఇస్తుంది.
+
+Line 6: return True
+ENGLISH: If we get through the entire loop without finding any out-of-order elements, return True.
+TELUGU: క్రమం లేని మూలకాలను కనుగొనకుండా సంపూర్ణ లూప్‌ను పూర్తి చేస్తే, True ను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: [9, 10, 12, 15, 20]
+9 <= 10, 10 <= 12, 12 <= 15, 15 <= 20 (all true)
+Output: True
+
+================================================================================
+14. STRING PALINDROME (Spalindrome.py)
+================================================================================
+
+PURPOSE: Check if a string is a palindrome (reads the same forwards and backwards)
+Ignores non-alphanumeric characters and is case-insensitive.
+
+CODE:
+-----
+class solution:
+    def Spalindrome(self, str):
+        f=""
+        for ch in str:
+            if ch.isalnum():
+                f+=ch.lower()
+        return f==f[::-1]
+
+obj=solution()
+print(obj.Spalindrome("ABC 012 ..## 10cBA"))
+
+EXPLANATION:
+-----------
+
+Line 1: class solution:
+ENGLISH: Create a class named "solution" for palindrome checker.
+TELUGU: పాలిండ్రోమ్ చెకర్ కోసం "solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def Spalindrome(self, str):
+ENGLISH: Define a function that checks if string 'str' is a palindrome.
+TELUGU: స్ట్రింగ్ 'str' ఒక పాలిండ్రోమ్ కు సంబంధించినదో లేదో తనిఖీ చేసే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: f=""
+ENGLISH: Initialize an empty string to store only alphanumeric characters in lowercase.
+TELUGU: చిన్న అక్షరాలలో కేవలం ఆల్ఫాన్యూమెరిక్ అక్షరాలను నిల్వ చేయడానికి ఖాళీ స్ట్రింగ్ ప్రారంభ చేస్తుంది.
+
+Line 4: for ch in str:
+ENGLISH: Loop through each character in the string.
+TELUGU: స్ట్రింగ్‌లోని ప్రతి అక్షరం ద్వారా లూప్ నిర్వహిస్తుంది.
+
+Line 5: if ch.isalnum():
+ENGLISH: Check if the character is alphanumeric (letter or digit).
+TELUGU: అక్షరం ఆల్ఫాన్యూమెరిక్ (అక్షరం లేదా అంకె) కు సంబంధించినదో లేదో తనిఖీ చేస్తుంది.
+
+Line 6: f+=ch.lower()
+ENGLISH: If it is, convert it to lowercase and add it to the cleaned string.
+TELUGU: ఉంటే, దానిని చిన్న అక్షరాలకు మార్చుతుంది మరియు శుద్ధీకృత స్ట్రింగ్‌కు జోడిస్తుంది.
+
+Line 7: return f==f[::-1]
+ENGLISH: Return True if the cleaned string equals its reverse, False otherwise.
+TELUGU: శుద్ధీకృత స్ట్రింగ్ దాని రివర్సుకు సమానమైనదైతే True, లేకపోతే False ను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: "ABC 012 ..## 10cBA"
+Cleaned: "abc01210cba"
+Reversed: "abc01210cba"
+They are equal, so Output: True
+
+================================================================================
+15. STRING SORT (StringSort.py)
+================================================================================
+
+PURPOSE: Sort characters in a string alphabetically
+
+CODE:
+-----
+class solution:
+    def Ssort(self, s):
+        chars = list(s) 
+        chars.sort() 
+        return "".join(chars) 
+
+obj = solution()
+print(obj.Ssort("bdcae"))
+
+EXPLANATION:
+-----------
+
+Line 1: class solution:
+ENGLISH: Create a class named "solution" for string sorting.
+TELUGU: స్ట్రింగ్ సార్టింగ్ కోసం "solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def Ssort(self, s):
+ENGLISH: Define a function that sorts the characters in string 's'.
+TELUGU: స్ట్రింగ్ 's' లోని అక్షరాలను సార్టు చేసే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: chars = list(s)
+ENGLISH: Convert the string into a list of individual characters.
+TELUGU: స్ట్రింగ్‌ను వ్యక్తిగత అక్షరాల జాబితాగా మార్చుతుంది.
+
+Line 4: chars.sort()
+ENGLISH: Sort the list of characters in alphabetical order.
+TELUGU: అక్షరాల జాబితాను అక్షర క్రమంలో సార్టు చేస్తుంది.
+
+Line 5: return "".join(chars)
+ENGLISH: Join the sorted characters back into a single string and return it.
+TELUGU: సార్టు చేయబడిన అక్షరాలను ఒక స్ట్రింగ్‌గా జోడించుతుంది మరియు తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: "bdcae"
+Converted to list: ['b', 'd', 'c', 'a', 'e']
+Sorted: ['a', 'b', 'c', 'd', 'e']
+Joined: "abcde"
+Output: "abcde"
+
+================================================================================
+16. TWO SUM (twosum.py)
+================================================================================
+
+PURPOSE: Find all pairs of numbers in an array that sum to zero
+
+CODE:
+-----
+class Solution: 
+    def getPairs(self, arr): 
+        arr.sort() 
+        left, right = 0, len(arr) - 1 
+        result = [] 
+ 
+        while left < right: 
+            s = arr[left] + arr[right] 
+            if s == 0: 
+                result.append([arr[left], arr[right]]) 
+                left += 1 
+                right -= 1 
+            elif s < 0: 
+                left += 1 
+            else: 
+                right -= 1 
+ 
+        return result
+
+obj = Solution()
+print(obj.getPairs([-1, 0, 1, 2, -1, -4]))
+
+EXPLANATION:
+-----------
+
+Line 1: class Solution:
+ENGLISH: Create a class named "Solution" for the two sum problem.
+TELUGU: రెండు సమ్ సమస్య కోసం "Solution" పేరు ఉన్న క్లాస్‌ను సృష్టిస్తుంది.
+
+Line 2: def getPairs(self, arr):
+ENGLISH: Define a function that finds all pairs that sum to zero.
+TELUGU: సున్నాకు సమ్ కానటువంటి అన్ని జతలను కనుగొనే ఫంక్షన్‌ను నిర్వచిస్తుంది.
+
+Line 3: arr.sort()
+ENGLISH: Sort the array in ascending order.
+TELUGU: శ్రేణిని ఆరోహణ క్రమంలో సార్టు చేస్తుంది.
+
+Line 4: left, right = 0, len(arr) - 1
+ENGLISH: Initialize two pointers: left at the start and right at the end of the array.
+TELUGU: రెండు చూపుకలను ప్రారంభ చేస్తుంది: ఎడమ శ్రేణి ఆరంభంలో మరియు కుడి ముగింపులో.
+
+Line 5: result = []
+ENGLISH: Initialize an empty list to store the pairs.
+TELUGU: జతలను నిల్వ చేయడానికి ఖాళీ జాబితాను ప్రారంభ చేస్తుంది.
+
+Line 7: while left < right:
+ENGLISH: Loop while left pointer is less than right pointer.
+TELUGU: ఎడమ చూపుక కుడి చూపుక కంటే తక్కువ ఉన్నంత వరకు లూప్ నిర్వహిస్తుంది.
+
+Line 8: s = arr[left] + arr[right]
+ENGLISH: Calculate the sum of the elements at left and right pointers.
+TELUGU: ఎడమ మరియు కుడి చూపుకలలో ఉన్న మూలకాల సమ్మను లెక్కించుతుంది.
+
+Line 9: if s == 0:
+ENGLISH: Check if the sum is zero.
+TELUGU: సమ్ సున్నకు సమానమైనదో లేదో తనిఖీ చేస్తుంది.
+
+Line 10: result.append([arr[left], arr[right]])
+ENGLISH: If yes, add this pair to the result list.
+TELUGU: అయితే, ఈ జతను ఫలితం జాబితాకు జోడిస్తుంది.
+
+Line 11: left += 1
+ENGLISH: Move left pointer to the right.
+TELUGU: ఎడమ చూపుకను కుడి వైపుకు కదిలిస్తుంది.
+
+Line 12: right -= 1
+ENGLISH: Move right pointer to the left.
+TELUGU: కుడి చూపుకను ఎడమ వైపుకు కదిలిస్తుంది.
+
+Line 13: elif s < 0:
+ENGLISH: If sum is less than zero.
+TELUGU: సమ్ సున్నకు కంటే తక్కువ ఉంటే.
+
+Line 14: left += 1
+ENGLISH: Move left pointer to the right (to get a larger sum).
+TELUGU: ఎడమ చూపుకను కుడి వైపుకు కదిలిస్తుంది (అధిక సమ్ పొందడానికి).
+
+Line 15: else:
+ENGLISH: If sum is greater than zero.
+TELUGU: సమ్ సున్నకు కంటే ఎక్కువ ఉంటే.
+
+Line 16: right -= 1
+ENGLISH: Move right pointer to the left (to get a smaller sum).
+TELUGU: కుడి చూపుకను ఎడమ వైపుకు కదిలిస్తుంది (చిన్న సమ్ పొందడానికి).
+
+Line 18: return result
+ENGLISH: Return all the pairs that sum to zero.
+TELUGU: సున్నకు సమ్ కానటువంటి అన్ని జతలను తిరిగి ఇస్తుంది.
+
+EXAMPLE:
+Input: [-1, 0, 1, 2, -1, -4]
+After sorting: [-4, -1, -1, 0, 1, 2]
+Pairs that sum to 0: [-1, 1]
+Output: [[-1, 1]]
+
+================================================================================
+                              END OF GUIDE
+================================================================================
+
+KEY PROGRAMMING CONCEPTS EXPLAINED:
+
+1. CLASS: A container that groups related functions (methods) and data together.
+   తెలుగు: ఆప్ కుండలీకరణ ఫంక్షన్‌లు మరియు డేటాను ఒకచోట నిర్వహించే కంటైనర్.
+
+2. FUNCTION/METHOD: A reusable block of code that performs a specific task.
+   తెలుగు: నిర్దిష్ట పని నిర్వహించే పునర్వినియోగపరచదగిన కోడ్ బ్లాక్.
+
+3. LOOP: A way to repeat code multiple times.
+   తెలుగు: కోడ్‌ను బహుసార్లు పునరావృతం చేసే మార్గం.
+
+4. CONDITION (if/elif/else): Decides which code to run based on a condition.
+   తెలుగు: పరిస్థితి ఆధారంగా ఏ కోడ్ నిర్వహించాలో నిర్ణయిస్తుంది.
+
+5. LIST/ARRAY: A container that stores multiple values in order.
+   తెలుగు: ఒక క్రమంలో బహుళ విలువలను నిల్వ చేసే కంటైనర్.
+
+6. DICTIONARY: A container that stores key-value pairs (like a phone book).
+   తెలుగు: కీ-విలువ జతలను నిల్వ చేసే కంటైనర్ (ఫోన్ బుక్ వంటి).
+
+7. VARIABLE: A named container that holds a value.
+   తెలుగు: విలువను కలిగి ఉండే పేరున్న కంటైనర్.
+
+8. STRING: A sequence of characters (text).
+   తెలుగు: అక్షరాల క్రమం (టెక్స్ట్).
+
+================================================================================
+TIPS FOR BEGINNERS:
+
+1. Read the code line by line, understanding what each line does.
+2. Try to modify the code and see what happens.
+3. Practice writing your own simple functions.
+4. Use comments (#) to explain your code.
+5. Don't be afraid to make mistakes - they help you learn!
+6. Start with simple problems before moving to complex ones.
+
+================================================================================

@@ -1,0 +1,183 @@
+================================================================================
+              EXPLANATIONS OF MEDIUM FOLDER PROGRAMS
+        Written in Simple Language for Everyone to Understand
+================================================================================
+
+
+FILE 1: LargestConcatenated.py
+================================================================================
+
+WHAT DOES THIS PROGRAM DO?
+--------------------------
+Imagine you have a bunch of numbers: [90, 80, 70, 60, 50]. This program arranges 
+these numbers in a special way to create the LARGEST possible number.
+
+HOW DOES IT WORK? (Step by Step)
+--------------------------------
+1. Converts all numbers into text (because we need to combine them as strings)
+   Example: 90 becomes "90", 80 becomes "80"
+
+2. Uses a SPECIAL RULE to arrange them. The rule is:
+   - It asks: "If I put number A before number B, or B before A, which gives me a 
+     bigger combined number?"
+   - Example: Should we write "5460" (54 then 60) or "6054" (60 then 54)?
+     → "6054" is larger, so 60 should come first!
+
+3. Sorts all the numbers using this special rule
+
+4. Joins them all together into one big number
+
+5. If the result is all zeros (like "0000"), it returns just "0"
+
+EXAMPLE:
+--------
+Input:  [54, 546, 548, 60]
+Output: "60548546" (This is the largest number you can make)
+
+Why? Because when you arrange them this way, you get the maximum value!
+
+
+FILE 2: longestIncreasing.py
+================================================================================
+
+WHAT DOES THIS PROGRAM DO?
+--------------------------
+This program finds the LONGEST CHAIN of numbers that keeps growing. It's like 
+finding the longest climbing sequence in a list of numbers.
+
+EXAMPLE:
+--------
+List: [10, 20, 5, 4, 3, 2, 1]
+The longest increasing chain is: [10, 20] (length 2)
+Because 10 comes before 20, and 20 is bigger than 10.
+
+HOW DOES IT WORK? (Step by Step)
+--------------------------------
+1. Creates a helper list called "dp" where each position tracks the longest 
+   chain ending at that position
+   - Initially, each number has a chain length of 1 (the number itself)
+
+2. Goes through each number one by one
+
+3. For each number, it looks at all the numbers BEFORE it
+
+4. If the current number is BIGGER than a previous number, it can extend that 
+   chain. So it records the longer chain.
+   
+   Example: If we had chains ending with 10 (length 2) and 20 is bigger, 
+   the chain ending with 20 becomes length 3.
+
+5. Finally, returns the length of the LONGEST chain found
+
+REAL-LIFE ANALOGY:
+------------------
+Imagine a staircase where steps can be at different heights. You want to find 
+the longest path where you only go UP (never down). This program finds that!
+
+
+FILE 3: longestPalindromeSubstring.py
+================================================================================
+
+WHAT IS A PALINDROME?
+---------------------
+A palindrome is a word or phrase that reads the SAME forwards and backwards.
+
+Examples:
+  - "racecar" → forwards: r-a-c-e-c-a-r, backwards: r-a-c-e-c-a-r ✓ (SAME!)
+  - "mom" → forwards: m-o-m, backwards: m-o-m ✓ (SAME!)
+  - "hello" → forwards: h-e-l-l-o, backwards: o-l-l-e-h ✗ (DIFFERENT)
+
+WHAT DOES THIS PROGRAM DO?
+--------------------------
+Given a long text string, this program finds the LONGEST palindrome hidden 
+inside it.
+
+EXAMPLE:
+--------
+Input:  "forgeeksskeegfor"
+Output: "geeksskeeg" (This is the longest palindrome in the text)
+
+Why? Because "geeksskeeg" reads the same forwards and backwards!
+
+HOW DOES IT WORK? (Step by Step)
+--------------------------------
+1. For each position in the text, it tries to expand outward (like a balloon 
+   inflating from the center)
+
+2. It checks TWO types of palindromes:
+   - ODD LENGTH: Like "racecar" (center is one letter)
+     Example: Expanding from 'e' in "racecar"
+   
+   - EVEN LENGTH: Like "noon" (center is between two letters)
+     Example: Expanding from between 'o' and 'o' in "noon"
+
+3. When expanding, it checks if letters match on both sides
+   - If they do, the palindrome is valid and grows bigger
+   - If they don't, it stops expanding
+
+4. It keeps track of the LARGEST palindrome found
+
+5. Returns that longest palindrome
+
+VISUAL EXAMPLE:
+---------------
+Text: "hotoohottohoohot"
+When checking position with 'oo' in the middle:
+  → Expands to 'hootooho' 
+  → Tries to expand more, but 't' ≠ 't' at the edges... wait, they match!
+  → Keeps expanding and finds the longest one
+
+
+FILE 4: Mergesorted.py
+================================================================================
+
+WHAT DOES THIS PROGRAM DO?
+--------------------------
+Imagine you have TWO SEPARATE SHOPPING LISTS, both written in alphabetical order.
+This program COMBINES them into ONE MASTER LIST, still in alphabetical order.
+
+EXAMPLE:
+--------
+List A: [2, 4, 7, 10]
+List B: [2, 3]
+
+After merging and sorting:
+List A becomes: [2, 2, 3, 4]
+List B becomes: [7, 10]
+
+(The smallest numbers go to List A, the biggest numbers go to List B)
+
+HOW DOES IT WORK? (Step by Step)
+--------------------------------
+1. COMBINES both lists together
+   → [2, 4, 7, 10, 2, 3] (all mixed up)
+
+2. SORTS the combined list in order
+   → [2, 2, 3, 4, 7, 10]
+
+3. SPLITS it back into two lists:
+   - First part (first 4 numbers) goes back to List A
+   - Second part (last 2 numbers) goes back to List B
+
+4. Returns both lists
+
+WHY IS THIS USEFUL?
+-------------------
+This technique is useful when you have two sorted datasets and want to combine 
+them while keeping everything organized. It's like having two alphabetically 
+sorted contact lists and merging them into one master list.
+
+================================================================================
+                            SUMMARY TABLE
+================================================================================
+
+Program Name          | What It Does
+--------------------|-----------------------------------------------
+LargestConcatenated  | Arranges numbers to create the largest possible number
+longestIncreasing    | Finds the longest chain of increasing numbers
+longestPalindromeS.  | Finds the longest palindrome (word that reads same ways)
+Mergesorted          | Combines and sorts two lists together
+
+================================================================================
+                        END OF EXPLANATIONS
+================================================================================
